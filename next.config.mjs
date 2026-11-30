@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {
@@ -11,4 +10,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig; 
+export default nextConfig;
