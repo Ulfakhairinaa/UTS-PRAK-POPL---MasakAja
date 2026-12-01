@@ -2,10 +2,13 @@ import Link from "next/link";
 
 const KATEGORI = ["sarapan", "makan berat", "camilan", "tanpa kompor", "rice cooker only"];
 
-export default function RecipeForm({ title, action, pending, error, submitLabel, defaults }) {
+export default function RecipeForm({
+  title, catatan, action, pending, error, submitLabel, defaults, cancelHref = "/admin",
+}) {
   return (
     <main className="mx-auto max-w-2xl p-6">
       <h1 className="text-3xl font-bold">{title}</h1>
+      {catatan && <p className="mt-2 text-sm text-gray-600">{catatan}</p>}
 
       <form action={action} className="mt-6 grid gap-4">
         <label className="flex flex-col text-sm">
@@ -86,7 +89,7 @@ export default function RecipeForm({ title, action, pending, error, submitLabel,
           >
             {pending ? "Menyimpan..." : submitLabel}
           </button>
-          <Link href="/admin" className="rounded-lg border px-4 py-2">Batal</Link>
+          <Link href={cancelHref} className="rounded-lg border px-4 py-2">Batal</Link>
         </div>
       </form>
     </main>
