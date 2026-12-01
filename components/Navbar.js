@@ -16,9 +16,15 @@ export default function Navbar({ user, onLogout }) {
           </Link>
 
           {user && (
-            <Link href="/favorit" className="hover:text-orange-600">
-              Favorit
-            </Link>
+            <>
+              <Link href="/favorit" className="hover:text-orange-600">
+                Favorit
+              </Link>
+
+              <Link href="/menu-mingguan" className="hover:text-orange-600">
+                Menu Mingguan
+              </Link>
+            </>
           )}
 
           {user?.role === "ADMIN" && (
