@@ -1,5 +1,5 @@
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+import NavbarContainer from "@/containers/NavbarContainer";
 
 export const metadata = {
   title: "MasakAja",
@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id">
       <body>
-        <Navbar />
+        <NavbarContainer />
         {children}
       </body>
     </html>

@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 import { readFileSync } from "node:fs";
 
 const prisma = new PrismaClient();
@@ -7,7 +8,27 @@ const recipes = JSON.parse(
   readFileSync(new URL("../data/recipes.json", import.meta.url), "utf8")
 );
 
-async function main() {
+async function seedUsers() {
+  const akun = [
+    { name: "Admin MasakAja", email: "admin@masakaja.local", password: "admin123", role: "ADMIN" },
+    { name: "User Demo", email: "user@masakaja.local", password: "user123", role: "USER" },
+  ];
+
+  for (const a of akun) {
+    await prisma.user.upsert({
+      where: { email: a.email },
+      update: {},
+      create: {
+        name: a.name,
+        email: a.email,
+        passwordHash: await bcrypt.hash(a.password, 10),
+        role: a.role,
+      },
+    });
+  }
+}
+
+async function seedRecipes() {
   for (const item of recipes) {
     const existing = await prisma.recipe.findFirst({
       where: { title: item.judul },
@@ -37,6 +58,11 @@ async function main() {
       },
     });
   }
+}
+
+async function main() {
+  await seedUsers();
+  await seedRecipes();
 }
 
 main()
