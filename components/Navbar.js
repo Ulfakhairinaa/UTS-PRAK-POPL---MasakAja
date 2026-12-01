@@ -7,17 +7,32 @@ export default function Navbar({ user, onLogout }) {
         <Link href="/" className="text-xl font-bold text-orange-600">
           MasakAja
         </Link>
+
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <Link href="/" className="hover:text-orange-600">Home</Link>
           <Link href="/resep" className="hover:text-orange-600">Resep</Link>
-          <Link href="/cari-bahan" className="hover:text-orange-600">Cari by Bahan</Link>
-          {user?.role === "ADMIN" && (
-            <Link href="/admin" className="hover:text-orange-600">Admin</Link>
+          <Link href="/cari-bahan" className="hover:text-orange-600">
+            Cari by Bahan
+          </Link>
+
+          {user && (
+            <Link href="/favorit" className="hover:text-orange-600">
+              Favorit
+            </Link>
           )}
+
+          {user?.role === "ADMIN" && (
+            <Link href="/admin" className="hover:text-orange-600">
+              Admin
+            </Link>
+          )}
+
           {user ? (
             <form action={onLogout} className="flex items-center gap-2">
               <span className="text-gray-600">{user.name}</span>
-              <button className="text-orange-600 hover:underline">Keluar</button>
+              <button className="text-orange-600 hover:underline">
+                Keluar
+              </button>
             </form>
           ) : (
             <>
