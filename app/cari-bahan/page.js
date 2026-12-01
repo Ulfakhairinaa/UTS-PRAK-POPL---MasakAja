@@ -1,6 +1,9 @@
-import recipes from "@/data/recipes.json";
+import { getApprovedRecipes } from "@/lib/recipes";
 import CariBahanContainer from "@/containers/CariBahanContainer";
 
-export default function CariBahanPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CariBahanPage() {
+  const recipes = await getApprovedRecipes();
   return <CariBahanContainer recipes={recipes} />;
 }
