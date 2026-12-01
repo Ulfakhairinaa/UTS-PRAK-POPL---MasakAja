@@ -12,12 +12,20 @@ export default function AdminRecipeTable({ recipes, onDelete }) {
     <main className="mx-auto max-w-5xl p-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-3xl font-bold">Panel Admin</h1>
-        <Link
-          href="/admin/resep/baru"
-          className="rounded-lg bg-orange-600 px-4 py-2 text-white hover:bg-orange-700"
-        >
-          + Tambah Resep
-        </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/admin/review"
+              className="rounded-lg border px-4 py-2 hover:bg-orange-50"
+            >
+              Review Resep
+            </Link>
+            <Link
+              href="/admin/resep/baru"
+              className="rounded-lg bg-orange-600 px-4 py-2 text-white hover:bg-orange-700"
+            >
+              + Tambah Resep
+            </Link>
+          </div>
       </div>
 
       <div className="overflow-x-auto rounded-lg border">
