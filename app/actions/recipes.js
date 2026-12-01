@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/session";
+import { validateImage, saveImage, deleteImage } from "@/lib/uploads";
 
 function readValues(formData) {
   return {
@@ -65,6 +66,11 @@ export async function createRecipeAction(prevState, formData) {
   const result = validate(values);
   if (result.error) return { error: result.error, values };
 
+  const file = formData.get("image");
+  const cekFoto = validateImage(file);
+  if (cekFoto.error) return { error: cekFoto.error, values };
+
+  const imagePath = cekFoto.ok ? await saveImage(file) : null;
   const { title, category, cookingTime, servings, ingredients, steps } = result.data;
 
   await prisma.recipe.create({
@@ -73,6 +79,7 @@ export async function createRecipeAction(prevState, formData) {
       category,
       cookingTime,
       servings,
+      imagePath,
       status: "APPROVED",
       authorId: admin.id,
       ingredients: { create: ingredients },
@@ -90,6 +97,23 @@ export async function updateRecipeAction(id, prevState, formData) {
   const result = validate(values);
   if (result.error) return { error: result.error, values };
 
+  const file = formData.get("image");
+  const cekFoto = validateImage(file);
+  if (cekFoto.error) return { error: cekFoto.error, values };
+
+  const lama = await prisma.recipe.findUnique({
+    where: { id },
+    select: { imagePath: true },
+  });
+  const fotoLama = lama?.imagePath ?? null;
+
+  const fotoBaru = cekFoto.ok ? await saveImage(file) : null;
+  const hapusFoto = formData.get("removeImage") === "on";
+
+  let imagePath = fotoLama;
+  if (fotoBaru) imagePath = fotoBaru;
+  else if (hapusFoto) imagePath = null;
+
   const { title, category, cookingTime, servings, ingredients, steps } = result.data;
 
   await prisma.$transaction([
@@ -102,11 +126,16 @@ export async function updateRecipeAction(id, prevState, formData) {
         category,
         cookingTime,
         servings,
+        imagePath,
         ingredients: { create: ingredients },
         steps: { create: steps.map((content, i) => ({ order: i + 1, content })) },
       },
     }),
   ]);
+
+  if (fotoLama && (fotoBaru || hapusFoto)) {
+    await deleteImage(fotoLama);
+  }
 
   revalidateAll();
   redirect("/admin");
@@ -117,6 +146,13 @@ export async function deleteRecipeAction(formData) {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
 
+  const row = await prisma.recipe.findUnique({
+    where: { id },
+    select: { imagePath: true },
+  });
+
   await prisma.recipe.delete({ where: { id } });
+  await deleteImage(row?.imagePath);
+
   revalidateAll();
 }

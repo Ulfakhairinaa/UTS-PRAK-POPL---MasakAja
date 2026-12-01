@@ -1,5 +1,5 @@
 export class Recipe {
-  constructor({ id, judul, kategori, waktuMasak, porsi, bahan, langkah }) {
+  constructor({ id, judul, kategori, waktuMasak, porsi, bahan, langkah, foto = null }) {
     this.id = id;
     this.judul = judul;
     this.kategori = kategori;
@@ -7,6 +7,7 @@ export class Recipe {
     this.porsi = porsi;
     this.bahan = bahan;
     this.langkah = langkah;
+    this.foto = foto;
   }
 
   get totalBiaya() {

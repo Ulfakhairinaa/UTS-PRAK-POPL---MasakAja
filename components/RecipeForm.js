@@ -51,6 +51,32 @@ export default function RecipeForm({ title, action, pending, error, submitLabel,
           <textarea name="steps" required rows={5} defaultValue={defaults.steps} className="mt-1 rounded border p-2" />
         </label>
 
+        {defaults.foto && (
+          <div className="text-sm">
+            <p>Foto saat ini</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/uploads/${defaults.foto}`}
+              alt="Foto resep saat ini"
+              className="mt-1 h-32 w-48 rounded object-cover"
+            />
+            <label className="mt-2 flex items-center gap-2">
+              <input type="checkbox" name="removeImage" />
+              Hapus foto ini
+            </label>
+          </div>
+        )}
+
+        <label className="flex flex-col text-sm">
+          Foto resep (JPG, PNG, atau WebP, maksimal 2 MB)
+          <input
+            name="image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="mt-1 text-sm"
+          />
+        </label>
+
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <div className="flex gap-3">

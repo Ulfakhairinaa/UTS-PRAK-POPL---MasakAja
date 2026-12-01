@@ -1,13 +1,22 @@
 import Link from "next/link";
 
 export default function RecipeDetail({
-  judul, kategori, waktuMasak, porsi, totalBiaya, bahan, langkah, kalkulator,
+  judul, kategori, waktuMasak, porsi, totalBiaya, bahan, langkah, kalkulator, foto,
 }) {
   return (
     <main className="mx-auto max-w-2xl p-6">
       <Link href="/" className="text-sm text-orange-600 hover:underline">
         ← Kembali
       </Link>
+
+      {foto && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/uploads/${foto}`}
+          alt={judul}
+          className="mt-4 h-64 w-full rounded-xl object-cover"
+        />
+      )}
 
       <h1 className="mt-4 text-3xl font-bold">{judul}</h1>
       <p className="mt-1 text-sm capitalize text-gray-500">

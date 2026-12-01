@@ -10,6 +10,7 @@ export default function RecipeDetailContainer({ recipe }) {
       kategori={recipe.kategori}
       waktuMasak={recipe.waktuMasak}
       porsi={recipe.porsi}
+      foto={recipe.foto}
       totalBiaya={rupiah(recipe.totalBiaya)}
       bahan={recipe.bahan.map((b) => ({ ...b, harga: rupiah(b.harga) }))}
       langkah={recipe.langkah}

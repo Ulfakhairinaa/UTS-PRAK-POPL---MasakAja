@@ -6,6 +6,8 @@ import RecipeForm from "@/components/RecipeForm";
 export default function RecipeFormContainer({ title, recipe, action, submitLabel }) {
   const [state, formAction, pending] = useActionState(action, {});
 
+  const foto = recipe?.foto ?? null;
+
   const awal = {
     title: recipe?.judul ?? "",
     category: recipe?.kategori ?? "",
@@ -15,6 +17,7 @@ export default function RecipeFormContainer({ title, recipe, action, submitLabel
       ? recipe.bahan.map((b) => `${b.nama} | ${b.jumlah} | ${b.harga}`).join("\n")
       : "",
     steps: recipe ? recipe.langkah.join("\n") : "",
+    foto,
   };
 
   return (
@@ -24,7 +27,7 @@ export default function RecipeFormContainer({ title, recipe, action, submitLabel
       pending={pending}
       error={state?.error}
       submitLabel={submitLabel}
-      defaults={state?.values ?? awal}
+      defaults={state?.values ? { ...state.values, foto } : awal}
     />
   );
 }
