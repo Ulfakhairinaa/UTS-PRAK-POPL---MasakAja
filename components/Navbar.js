@@ -24,6 +24,14 @@ export default function Navbar({ user, onLogout }) {
               <Link href="/menu-mingguan" className="hover:text-orange-600">
                 Menu Mingguan
               </Link>
+
+              <Link href="/kirim-resep" className="hover:text-orange-600">
+                Kirim Resep
+              </Link>
+
+              <Link href="/resep-saya" className="hover:text-orange-600">
+                Resep Saya
+              </Link>
             </>
           )}
 
