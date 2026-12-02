@@ -15,6 +15,9 @@ export default function RecipeDetail({
   foto,
   komentar,
   user,
+  ratingRataRata,
+  jumlahRating,
+  ratingForm,
 }) {
   return (
     <main className="mx-auto max-w-2xl p-6">
@@ -36,6 +39,30 @@ export default function RecipeDetail({
       <p className="mt-1 text-sm capitalize text-gray-500">
         {kategori} · {waktuMasak} menit · {porsi} porsi · Total {totalBiaya}
       </p>
+
+      {/* Ringkasan Rating */}
+      <section className="mt-4 rounded-xl bg-orange-50 p-4">
+        <h2 className="font-semibold">Rating Resep</h2>
+
+        {jumlahRating > 0 ? (
+          <div className="mt-2 flex items-center gap-2">
+            <span className="text-2xl text-orange-500">★</span>
+            <span className="text-xl font-bold">
+              {ratingRataRata.toFixed(1)}
+            </span>
+            <span className="text-sm text-gray-600">
+              dari 5 ({jumlahRating} rating)
+            </span>
+          </div>
+        ) : (
+          <p className="mt-2 text-sm text-gray-600">
+            Belum ada rating untuk resep ini.
+          </p>
+        )}
+      </section>
+
+      {/* Form Rating */}
+      {ratingForm}
 
       {kalkulator}
 
@@ -88,7 +115,10 @@ export default function RecipeDetail({
         ) : (
           <p className="mt-4 rounded-lg bg-gray-100 p-4 text-sm text-gray-700">
             Silakan{" "}
-            <Link href="/login" className="font-semibold text-orange-600 hover:underline">
+            <Link
+              href="/login"
+              className="font-semibold text-orange-600 hover:underline"
+            >
               login
             </Link>{" "}
             terlebih dahulu untuk menulis komentar.
@@ -103,10 +133,7 @@ export default function RecipeDetail({
             </p>
           ) : (
             komentar.map((comment) => (
-              <article
-                key={comment.id}
-                className="rounded-xl border p-4"
-              >
+              <article key={comment.id} className="rounded-xl border p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">{comment.user.name}</p>
 
