@@ -13,6 +13,8 @@ export default function HomeContainer({ recipes }) {
       judul: r.judul,
       waktuMasak: r.waktuMasak,
       biaya: rupiah(r.biayaPerPorsi),
+      foto: r.foto,
+      kategori: r.kategori,
     }));
 
   return <Home populer={populer} />;
