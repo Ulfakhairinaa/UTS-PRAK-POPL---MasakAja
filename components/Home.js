@@ -1,54 +1,48 @@
 import Link from "next/link";
+import HomePreview from "@/components/HomePreview";
 
-export default function Home({ populer }) {
+export default function Home({ populer = [] }) {
+  // Avoid reusing the fried-banana image as the hero backdrop.
+  const heroPhoto = (
+    populer.find((recipe) => recipe.foto && !/pisang|banana/i.test(recipe.judul || "")) ||
+    populer.find((recipe) => recipe.foto && !/goreng/i.test(recipe.judul || "")) ||
+    populer.find((recipe) => recipe.foto)
+  )?.foto;
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <section className="py-12 text-center">
-        <h1 className="text-4xl font-bold">
-          Masak Aja, <span className="text-orange-600">Hemat Tetap Jaya</span>
-        </h1>
-        <p className="mt-3 text-gray-600">
-          Katalog resep murah untuk anak kos. Cari berdasarkan budget, waktu
-          masak, dan bahan yang ada.
-        </p>
+    <main className="home-page home-page-refresh">
+      <section className="home-hero home-hero-photo" aria-labelledby="home-welcome-title">
+        {heroPhoto ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="home-hero-background" src={`/uploads/${heroPhoto}`} alt="" aria-hidden="true" />
+        ) : null}
+        <div className="home-hero-overlay" aria-hidden="true" />
 
-        <form action="/resep" className="mx-auto mt-6 flex max-w-md gap-2">
-          <input
-            name="q"
-            type="text"
-            placeholder="Cari resep..."
-            className="flex-1 rounded-lg border px-3 py-2"
-          />
-          <button
-            type="submit"
-            className="rounded-lg bg-orange-600 px-4 py-2 text-white hover:bg-orange-700"
-          >
-            Cari
-          </button>
-        </form>
-
-        <Link
-          href="/resep"
-          className="mt-4 inline-block text-sm text-orange-600 hover:underline"
-        >
-          atau lihat semua resep
-        </Link>
+        <div className="home-copy home-copy-on-photo">
+          <span className="eyebrow"><span className="eyebrow-dot" /> Resep enak, tetap ramah kantong</span>
+          <h1 id="home-welcome-title">Masak enak,<br /><em>hemat tetap jaya.</em></h1>
+          <p>Ide masakan simpel buat hari-hari sibuk. Temukan resep dari bahan yang ada, waktu yang kamu punya, dan budget yang pas.</p>
+          <form action="/resep" className="home-search">
+            <label className="sr-only" htmlFor="home-recipe-search">Cari resep</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="home-recipe-search" name="q" type="text" placeholder="Lagi pengin masak apa?" />
+            <button type="submit">Cari resep <span aria-hidden="true">↗</span></button>
+          </form>
+          <Link href="/resep" className="home-browse">Jelajahi semua resep <span aria-hidden="true">→</span></Link>
+        </div>
       </section>
 
-      <h2 className="mb-4 text-xl font-semibold">Resep Hemat Pilihan</h2>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {populer.map((r) => (
-          <Link
-            key={r.id}
-            href={`/resep/${r.id}`}
-            className="block rounded-xl border p-4 transition hover:shadow-md"
-          >
-            <h3 className="text-lg font-semibold">{r.judul}</h3>
-            <p className="mt-2 text-sm text-gray-500">{r.waktuMasak} menit</p>
-            <p className="mt-1 font-medium">{r.biaya} / porsi</p>
-          </Link>
-        ))}
-      </div>
+      <section className="home-menu-preview" aria-labelledby="home-menu-title">
+        <div className="home-preview-heading">
+          <div>
+            <span className="eyebrow">DARI DAPUR MASAKAJA</span>
+            <h2 id="home-menu-title">Lagi pengin makan apa?</h2>
+          </div>
+          <Link href="/resep">Lihat semua resep <span aria-hidden="true">→</span></Link>
+        </div>
+        <HomePreview recipes={populer} />
+      </section>
+
     </main>
   );
 }

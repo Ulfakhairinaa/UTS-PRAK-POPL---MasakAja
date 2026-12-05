@@ -20,7 +20,7 @@ export default function RecipeDetail({
   ratingForm,
 }) {
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="recipe-detail-page">
       <Link href="/" className="text-sm text-orange-600 hover:underline">
         ← Kembali
       </Link>
@@ -30,19 +30,16 @@ export default function RecipeDetail({
         <img
           src={`/uploads/${foto}`}
           alt={judul}
-          className="mt-4 h-64 w-full rounded-xl object-cover"
+          className="recipe-detail-photo"
         />
       )}
 
-      <h1 className="mt-4 text-3xl font-bold">{judul}</h1>
+      <div className="recipe-detail-heading"><div><span className="eyebrow">RESEP HARI INI</span><h1>{judul}</h1></div><p className="recipe-detail-meta">{kategori} <span>·</span> {waktuMasak} menit <span>·</span> {porsi} porsi <span>·</span> Total {totalBiaya}</p></div>
 
-      <p className="mt-1 text-sm capitalize text-gray-500">
-        {kategori} · {waktuMasak} menit · {porsi} porsi · Total {totalBiaya}
-      </p>
 
       {/* Ringkasan Rating */}
-      <section className="mt-4 rounded-xl bg-orange-50 p-4">
-        <h2 className="font-semibold">Rating Resep</h2>
+      <section className="recipe-rating-summary">
+        <h2>Rating Resep</h2>
 
         {jumlahRating > 0 ? (
           <div className="mt-2 flex items-center gap-2">
@@ -66,8 +63,8 @@ export default function RecipeDetail({
 
       {kalkulator}
 
-      <h2 className="mt-6 text-xl font-semibold">Bahan</h2>
-      <ul className="mt-2 divide-y rounded-lg border">
+      <section className="recipe-content-section"><h2>Bahan yang kamu butuhkan</h2>
+      <ul className="recipe-ingredients">
         {bahan.map((b) => (
           <li key={b.nama} className="flex justify-between p-3">
             <span>
@@ -78,15 +75,16 @@ export default function RecipeDetail({
         ))}
       </ul>
 
-      <h2 className="mt-6 text-xl font-semibold">Langkah</h2>
-      <ol className="mt-2 list-decimal space-y-2 pl-6">
+      </section><section className="recipe-content-section"><h2>Langkah memasak</h2>
+      <ol className="recipe-steps">
         {langkah.map((l, i) => (
           <li key={i}>{l}</li>
         ))}
       </ol>
+      </section>
 
       {/* Bagian Komentar */}
-      <section className="mt-10 border-t pt-6">
+      <section className="recipe-comments">
         <h2 className="text-2xl font-semibold">
           Komentar ({komentar.length})
         </h2>
